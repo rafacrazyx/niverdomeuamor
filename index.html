@@ -1,0 +1,328 @@
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Aniversário ❤️</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffd6e7, #ffc0cb, #ffe4ec);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Camadas decorativas com pointer-events: none para não bloquear o clique */
+    .flowers, .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .flower {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0.18;
+      animation: float 12s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-120vh) rotate(360deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      transition: opacity 0.8s ease;
+    }
+
+    .title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4rem;
+      color: #ff4f87;
+      margin-bottom: 15px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      animation: fadeIn 2s ease;
+    }
+
+    .subtitle {
+      color: #a63b61;
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+      animation: fadeIn 2.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gift-box {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: auto;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+      z-index: 20;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .box {
+      width: 220px;
+      height: 180px;
+      background: #ff5d94;
+      border-radius: 0 0 20px 20px;
+      position: absolute;
+      bottom: 0;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+
+    .lid {
+      z-index: 5;
+      width: 240px;
+      height: 50px;
+      background: #ff76a7;
+      border-radius: 20px;
+      position: absolute;
+      top: 0;
+      left: -10px;
+      transform-origin: left;
+      transition: transform 1.5s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .ribbon-vertical {
+      position: absolute;
+      width: 30px;
+      height: 220px;
+      background: #fff0f5;
+      left: 95px;
+      z-index: 2;
+    }
+
+    .ribbon-horizontal {
+      position: absolute;
+      width: 220px;
+      height: 30px;
+      background: #fff0f5;
+      top: 70px;
+      z-index: 2;
+    }
+
+    .letter {
+      z-index: 30;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      width: 90vw;
+      max-width: 700px;
+      background: rgba(255,255,255,0.98);
+      padding: 40px;
+      border-radius: 30px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      opacity: 0;
+      visibility: hidden;
+      transition: 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      backdrop-filter: blur(10px);
+      overflow-y: auto;
+      max-height: 85vh;
+    }
+
+    .letter.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .letter h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      color: #ff4f87;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .letter p {
+      font-size: 1.05rem;
+      color: #5a3a44;
+      line-height: 1.8;
+      text-align: justify;
+      margin-bottom: 18px;
+    }
+
+    .signature {
+      text-align: right;
+      margin-top: 35px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: #ff4f87;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.8);
+      animation: heartsFloat linear infinite;
+    }
+
+    @keyframes heartsFloat {
+      from { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      to { transform: translateY(-120vh) scale(1.3); opacity: 1; }
+    }
+
+    .gift-box.open .lid {
+      transform: rotate(-120deg) translateY(-50px);
+    }
+
+    @media (max-width: 768px) {
+      .title { font-size: 3rem; }
+      .letter { padding: 25px; width: 95vw; }
+      .letter h2 { font-size: 2.5rem; }
+      .letter p { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="flowers"></div>
+  <div class="hearts"></div>
+
+  <div class="container" id="giftContainer">
+    <h1 class="title">Rafael ❤️ Mari</h1>
+    <p class="subtitle">Clique no presente para abrir sua carta especial</p>
+
+    <div class="gift-box" id="giftBox">
+      <div class="lid"></div>
+      <div class="box"></div>
+      <div class="ribbon-vertical"></div>
+      <div class="ribbon-horizontal"></div>
+    </div>
+  </div>
+
+  <div class="letter" id="letter">
+    <h2>Feliz Aniversário, Meu Amor ❤️</h2>
+
+    <p>
+      Achou mesmo que eu faria só um textinho né? Logo eu que nem gosto de escrever para você, logo eu que sou completamente apaixonado pela mulher que você é. Meu amor, que data mais especial, que dia mais incrível e que momento maravilhoso, hoje é seu dia, momo e a 24 anos atrás, estava nascendo o amor da minha vida, a razão pela qual sou feliz e a pessoa por quem eu daria a minha vida sem problema algum.
+    </p>
+
+    <p>
+      Hoje eu celebro a nossa vida, porque se não fosse a sua vida, eu não estaria aqui hoje, não estaria vivendo os momentos mais felizes da minha vida. Momo, dia 13 de março foi a primeira vez que jogamos juntos e dali em diante eu já sabia o que queria para minha vida, eu queria você. 
+    </p>
+
+    <p>
+      Meu bem, os dias foram se passando e eu cada vez mais interessado em você, pelo seu jeito engraçado, por sua energia, sua alegria e sua beleza que de fato sempre foi encantadora. De todas as maneiras eu amei você desde o dia em que te conheci. Quando a gente se implicava, quando brigávamos um com o outro e depois rimos num dos dias mais incríveis de todos, que foi quando você me chamou para jogar aquele jogo do vidro.
+    </p>
+
+    <p>
+      E momo, as risadas daquele momento, os momentos engraçados, o tanto de vezes que eu dizia "1, 2, 3 pula" e a gente errava o pulo, quantas vezes nós nos ajudávamos e mesmo dando errado, estávamos ali um pelo outro. Foi nesses momentos que recebi mais ainda a confirmação de Deus que era exatamente você quem eu pedi para ele durante toda minha vida. 
+    </p>
+
+    <p>
+      O tempo foi passando e a vergonha indo embora junto com ele, até que tomei coragem depois de 7 dias e te pedi em namoro e foi ali que desde então eu fiz a melhor escolha da minha vida. E durante esses 10 meses eu sou o homem mais feliz da história da humanidade, desde quando começamos já se foram 307 textinhos que não tem prazo para acabarem, mais de milhares de "eu te amo", horas e horas de gameplay e uma infinidade de risadas.
+    </p>
+
+    <p>
+      Momo, eu vivo a melhor parte da minha vida ao seu lado, as melhores histórias eu criei e ainda estou criando com você, os melhores momentos eu vivo e estou vivendo com você e no futuro eu quero olhar para nossos filhos e contar para eles nossa história, vão rir, brincar com a gente e isso vai ser finalmente o que sempre sonhei para minha vida. Eu escolhi a melhor pessoa do mundo para ser a mãe dos nossos filhos.
+    </p>
+
+    <p>
+      Meu amor, esse dia é mais que especial, é mais que maravilhoso, ele é o seu dia, dia da mulher mais linda e cativante desse mundo, da pessoa que eu seria capaz de mover o mundo e o universo que eu tenho o dever de todo dia fazer mais feliz. Porque te fazer feliz é o que me faz mais feliz. Eu amo cada parte sua, meu amor. Amo cada detalhe seu que é único. Eu não seria ninguém se não fosse você.
+    </p>
+
+    <p>
+      É estranho pensar que o mundo ganhou você em um dia como hoje, porque ele nunca mereceu alguém tão incrível como você é. Você carrega uma luz tão bonita que eu fico encantado em cada detalhe, você é tudo que um dia foi sonho para mim e isso é tudo que eu sempre quis para minha vida, sentir meu peito transbordar, ficar ansioso para poder estar contigo, ter vontade de todos os dias querer mais estar ao seu lado. 
+    </p>
+
+    <p>
+      Hoje é seu aniversário e eu estou feliz por isso, nunca imaginei que ficaria feliz por um aniversário que nem é o meu, mas eu estou feliz demais em saber que hoje estamos comemorando sua vida, estou dando felicitações para a pessoa mais merecedora, que é você. Obrigado por existir. Obrigado por ter encontrado meu coração quando ele já estava desistindo de continuar, obrigado por ter me apresentado o que é o amor, o que é a felicidade e por compartilhar comigo esse sentimento tão intenso e imenso que sinto... 
+    </p>
+
+    <p>
+      Eu sou o homem mais sortudo do mundo por ter você. Meu amor, meu presente, minha doutora, minha namorada, minha mulher, futura mãe dos meus filhos. Eu amo você, eu amo você com todo amor desse mundo e além dele. Eu queria parar o tempo só hoje, só pra ficar olhando pra você como sempre faço, mas hoje seria diferente, porque hoje tem o brilho do seu dia. 
+    </p>
+
+    <p>
+      Queria parar o tempo para guardar cada detalhe como se o mundo pudesse acabar amanhã, porque são tantos que te admirar já virou parte da minha rotina. Você mudou minha vida para melhor, me apresentou o melhor do mundo e do ser humano e a realidade é que nada teria graça se não fosse ao seu lado. Eu amo amar você. Amo saber que você existe no mesmo tempo que eu. Amo imaginar futuros onde seu nome continua sendo a parte mais bonita dos meus dias, como sempre vai ser.
+    </p>
+
+    <p>
+      Feliz aniversário, meu amor. E se existe algo eterno em mim, eu te dou a certeza que ele tem seu nome. Eu te amo além do infinito, amore mio ❤️
+    </p>
+
+    <div class="signature">
+      Com todo o meu amor,<br>
+      Rafael ❤️
+    </div>
+  </div>
+
+  <script>
+    // Gerador de decorações
+    const flowersContainer = document.querySelector('.flowers');
+    const heartsContainer = document.querySelector('.hearts');
+
+    for(let i = 0; i < 25; i++) {
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.innerHTML = ['🌸','🌷','🌹','💮'][Math.floor(Math.random()*4)];
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = (8 + Math.random() * 10) + 's';
+      flower.style.fontSize = (20 + Math.random() * 25) + 'px';
+      flowersContainer.appendChild(flower);
+    }
+
+    for(let i = 0; i < 35; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (5 + Math.random() * 8) + 's';
+      heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+      heartsContainer.appendChild(heart);
+    }
+
+    // Lógica do clique no presente
+    const giftBox = document.getElementById('giftBox');
+    const letter = document.getElementById('letter');
+    const giftContainer = document.getElementById('giftContainer');
+
+    giftBox.addEventListener('click', function() {
+      giftBox.classList.add('open');
+      giftBox.style.animation = 'none';
+
+      setTimeout(() => {
+        giftContainer.style.opacity = '0';
+      }, 500);
+
+      setTimeout(() => {
+        giftContainer.style.display = 'none';
+        letter.classList.add('show');
+      }, 1300);
+    });
+  </script>
+
+</body>
+</html>
